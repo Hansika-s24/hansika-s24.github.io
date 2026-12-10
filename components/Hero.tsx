@@ -1,68 +1,63 @@
 import { profile } from "@/content/profile";
+import { Badge } from "./Badge";
 import { ArrowRight, Download } from "./Icons";
-import { Terminal } from "./Terminal";
 
 const highlights = ["Best Overall · HackJam '26", "M.S. Cybersecurity · USF", "CRC Press co-author", "ISC2 CC"];
 
 export function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-name" className="relative isolate overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32">
-      <div aria-hidden="true" className="grid-bg absolute inset-0 -z-10" />
-      <div
-        aria-hidden="true"
-        className="absolute -top-40 left-1/4 -z-10 size-[36rem] rounded-full bg-accent/10 blur-[140px]"
-      />
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.25fr_1fr]">
-        <div>
-          <p className="inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-accent-soft px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.12em] text-accent uppercase">
-            <i className="live-dot size-2 rounded-full bg-accent" aria-hidden="true" />
-            {profile.status}
-          </p>
+    <section
+      id="top"
+      aria-labelledby="hero-name"
+      className="relative isolate overflow-hidden bg-green px-4 pt-0 pb-24 text-center sm:pb-28"
+    >
+      {/* faint security-paper guilloche behind the badge */}
+      <svg aria-hidden="true" className="absolute top-0 left-1/2 -z-10 h-[760px] w-[1400px] -translate-x-1/2 opacity-[0.07]" viewBox="0 0 1400 760">
+        {Array.from({ length: 18 }, (_, i) => (
+          <ellipse key={i} cx="700" cy="330" rx={120 + i * 34} ry={70 + i * 20} fill="none" stroke="#e6f5c8" strokeWidth="1" transform={`rotate(${i * 4 - 36} 700 330)`} />
+        ))}
+      </svg>
 
-          <p className="micro mt-8 text-muted">
-            {profile.role} <span aria-hidden="true" className="text-dim">//</span> {profile.location}
-          </p>
-          <h1
-            id="hero-name"
-            className="mt-3 text-[clamp(2.6rem,7vw,5.25rem)] leading-[0.98] font-semibold tracking-[-0.035em]"
-          >
-            Sravya Hansika
-            <br />
-            Samayamantri<span className="text-accent">.</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl">
-            I build <strong>full-stack products</strong> and design <strong>security</strong> in from the start.
-          </p>
+      <Badge />
 
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 font-mono text-[13px] font-semibold tracking-wide text-bg uppercase transition hover:brightness-110"
-            >
-              View work <ArrowRight />
-            </a>
-            <a
-              href={profile.resume}
-              download
-              className="inline-flex items-center gap-2 rounded-lg border border-line-2 px-5 py-3 font-mono text-[13px] font-semibold tracking-wide uppercase transition hover:border-accent hover:text-accent"
-            >
-              <Download /> Download résumé
-            </a>
-          </div>
+      <h1
+        id="hero-name"
+        className="mx-auto mt-9 max-w-4xl font-display text-[clamp(2.5rem,7vw,5.2rem)] leading-[0.95] font-extrabold tracking-[-0.04em] text-white"
+      >
+        Sravya Hansika
+        <br />
+        Samayamantri<span className="text-coral">.</span>
+      </h1>
+      <p className="mx-auto mt-5 max-w-xl text-lg text-mint sm:text-xl">
+        I build <strong className="font-semibold text-white">full-stack products</strong> and design{" "}
+        <strong className="font-semibold text-white">security</strong> in from the start.
+      </p>
 
-          <ul className="mt-10 flex flex-wrap gap-2" aria-label="Highlights">
-            {highlights.map((h) => (
-              <li key={h} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">
-                {h}
-              </li>
-            ))}
-          </ul>
-        </div>
+      <p className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-lime/30 bg-lime/10 px-4 py-2 font-mono text-[12.5px] font-semibold">
+        <i aria-hidden="true" className="live-dot size-2 rounded-full bg-signal" />
+        {profile.status}
+      </p>
 
-        <div className="lg:pl-4">
-          <Terminal />
-        </div>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="#projects" className="inline-flex items-center gap-2 rounded-xl bg-lime px-6 py-3.5 font-semibold text-green transition hover:bg-white">
+          View work <ArrowRight />
+        </a>
+        <a
+          href={profile.resume}
+          download
+          className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-lime/40 px-6 py-3.5 font-semibold transition hover:border-lime"
+        >
+          <Download /> Download résumé
+        </a>
       </div>
+
+      <ul className="mt-10 flex flex-wrap justify-center gap-2" aria-label="Highlights">
+        {highlights.map((h) => (
+          <li key={h} className="rounded-full bg-green-3/70 px-3 py-1 font-mono text-xs text-mint">
+            {h}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
