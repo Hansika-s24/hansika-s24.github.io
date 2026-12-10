@@ -1,20 +1,19 @@
 import { arsenal } from "@/content/skills";
 import { Reveal } from "./Reveal";
 
+/** Skills as the permission groups on the badge. */
 export function Arsenal() {
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
       {arsenal.map((g, i) => (
-        <Reveal key={g.group} delay={(i % 2) * 0.08} className="rounded-xl border border-line bg-surface p-6">
-          <h3 className="micro mb-5 flex items-center gap-3 text-text">
-            <span className="text-accent">{String(i + 1).padStart(2, "0")}</span> {g.group}
+        <Reveal key={g.group} delay={(i % 2) * 0.08} className="rounded-2xl bg-lime p-6 text-left">
+          <h3 className="flex items-center justify-between gap-3">
+            <span className="font-display text-xl font-extrabold tracking-tight">{g.group}</span>
+            <span className="readout text-[10px] text-green">{g.items.length} permissions</span>
           </h3>
-          <ul className="flex flex-wrap gap-2">
+          <ul className="mt-4 flex flex-wrap gap-2">
             {g.items.map((t) => (
-              <li
-                key={t}
-                className="rounded-full border border-line-2 bg-bg px-3 py-1 font-mono text-[12.5px] text-muted transition-colors hover:border-accent hover:text-text"
-              >
+              <li key={t} className="rounded-full bg-white px-3 py-1 text-[13.5px] text-ink ring-1 ring-rule">
                 {t}
               </li>
             ))}

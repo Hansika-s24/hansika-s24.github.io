@@ -9,7 +9,7 @@ type State = { status: "idle" | "loading" | "error" } | { status: "ok"; days: Da
 
 // Public, keyless API that mirrors GitHub's contribution calendar.
 const API = `https://github-contributions-api.jogruber.de/v4/${profile.githubUser}?y=last`;
-const FILL = ["#18181c", "rgb(61 220 132 / 0.28)", "rgb(61 220 132 / 0.5)", "rgb(61 220 132 / 0.75)", "#3ddc84"];
+const FILL = ["#003429", "rgb(142 240 195 / 0.3)", "rgb(142 240 195 / 0.55)", "rgb(142 240 195 / 0.8)", "#e6f5c8"];
 const CELL = 11;
 const GAP = 3;
 
@@ -40,10 +40,10 @@ export function Heatmap() {
   }, []);
 
   let grid: React.ReactNode = (
-    <div className="h-[107px] animate-pulse rounded-md bg-surface-2/60" aria-hidden="true" />
+    <div className="h-[107px] animate-pulse rounded-md bg-green-3/60" aria-hidden="true" />
   );
   if (state.status === "error") {
-    grid = <p className="py-8 text-sm text-muted">Couldn't load the contribution graph right now.</p>;
+    grid = <p className="py-8 text-sm text-mint">Couldn't load the contribution graph right now.</p>;
   }
   if (state.status === "ok") {
     // Pad the first week so columns line up Sunday→Saturday.
@@ -77,12 +77,12 @@ export function Heatmap() {
   }
 
   return (
-    <div ref={ref} className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+    <div ref={ref} className="mx-auto max-w-5xl rounded-2xl bg-green-2/50 p-6 text-left ring-1 ring-lime/15 sm:p-8">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <p className="font-mono text-sm text-muted">
+        <p className="font-mono text-sm text-mint">
           {state.status === "ok" ? (
             <>
-              <span className="text-2xl font-semibold text-text">{state.total}</span> contributions in the last year
+              <span className="font-display text-3xl font-extrabold text-white">{state.total}</span> contributions in the last year
             </>
           ) : (
             "Contributions in the last year"
@@ -92,14 +92,14 @@ export function Heatmap() {
           href={profile.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:underline"
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-signal hover:underline"
         >
           github.com/{profile.githubUser} <ArrowUpRight className="size-3.5" />
           <span className="sr-only">(opens in a new tab)</span>
         </a>
       </div>
       <div className="overflow-x-auto">{grid}</div>
-      <div className="mt-4 flex items-center justify-end gap-1.5 font-mono text-[11px] text-dim" aria-hidden="true">
+      <div className="mt-4 flex items-center justify-end gap-1.5 font-mono text-[11px] text-mint" aria-hidden="true">
         less {FILL.map((f) => <i key={f} className="size-2.5 rounded-sm" style={{ background: f }} />)} more
       </div>
     </div>
