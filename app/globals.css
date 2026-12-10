@@ -1,83 +1,76 @@
 @import "tailwindcss";
 
-/* Colours checked for WCAG AA on --color-bg (#0B0B0D):
-   text #EDEDEF 17.5:1 · muted #A1A1AA 7.9:1 · dim #8A8A93 5.6:1 · accent #3DDC84 11.6:1 */
+/* VOICE occasion, crisp and confident
+   IDEA a security access badge: issued, swiped, granted
+   PICTURE the badge itself on a lanyard, centred, with the photo; it flips to a "return to" back
+   COLOUR deep green #00463c (dominant), lime-white #e6f5c8 (support), coral #ff6f59 (accent), white cards
+   TYPE Inter Tight 800 display + Inter text + JetBrains Mono readouts
+   LAYOUT centred stacks in full-width colour bands; phone keeps the same order
+
+   Contrast (AA): lime #e6f5c8 on green 8.9:1 · mint #b7d9c4 on green 6.0:1 · ink #0c1a16 on lime 15:1
+   · slate #43544e on white 7.9:1 · coral text only as large type or on dark ink */
 @theme {
-  --color-bg: #0b0b0d;
-  --color-surface: #121215;
-  --color-surface-2: #18181c;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-2: rgb(255 255 255 / 0.16);
-  --color-text: #ededef;
-  --color-muted: #a1a1aa;
-  --color-dim: #8a8a93;
-  --color-accent: #3ddc84;
-  --color-accent-soft: rgb(61 220 132 / 0.1);
-  --color-warn: #f5c451;
+  --color-green: #00463c;
+  --color-green-2: #0a5548;
+  --color-green-3: #003429;
+  --color-lime: #e6f5c8;
+  --color-lime-2: #d4ebb4;
+  --color-mint: #b7d9c4;
+  --color-coral: #ff6f59;
+  --color-ink: #0c1a16;
+  --color-slate: #43544e;
+  --color-rule: #cfe2c0;
+  --color-signal: #8ef0c3;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-tight), var(--font-inter), ui-sans-serif, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
-    background: var(--color-bg);
-    color: var(--color-text);
+    background: var(--color-green);
+    color: var(--color-lime);
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
     font-family: var(--font-sans);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   ::selection {
-    background: var(--color-accent);
-    color: var(--color-bg);
+    background: var(--color-coral);
+    color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 3px solid var(--color-coral);
     outline-offset: 3px;
-    border-radius: 4px;
-  }
-  strong {
-    color: var(--color-text);
-    font-weight: 600;
+    border-radius: 6px;
   }
   dialog::backdrop {
-    background: rgb(5 5 6 / 0.8);
+    background: rgb(0 30 24 / 0.7);
     backdrop-filter: blur(6px);
   }
 }
 
-@utility micro {
+@utility readout {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-/* Faint grid behind the hero */
-@utility grid-bg {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 80% 70% at 30% 40%, #000 30%, transparent 75%);
-}
-
-/* ---------- boot loader ----------
-   Rendered in the HTML so it covers the first paint, then removed by JS.
-   Without JS it fades out on its own; with reduced motion or on a repeat
-   visit it never shows. */
+/* ---------- boot loader ---------- */
 .boot {
   position: fixed;
   inset: 0;
   z-index: 100;
   display: grid;
   place-items: center;
-  background: var(--color-bg);
+  background: var(--color-green);
   animation: boot-out 0.4s ease 2.4s forwards;
 }
 html.booted .boot {
@@ -89,17 +82,49 @@ html.booted .boot {
     visibility: hidden;
   }
 }
-@keyframes blink {
+
+/* ---------- badge ---------- */
+.swing {
+  transform-origin: 50% -40px;
+  animation: swing 5s ease-in-out infinite;
+}
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(1.4deg);
+  }
   50% {
-    opacity: 0;
+    transform: rotate(-1.4deg);
   }
 }
-.caret {
-  animation: blink 1s steps(1) infinite;
+.flip {
+  perspective: 1200px;
 }
+.flip-inner {
+  display: grid;
+  transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
+  transform-style: preserve-3d;
+}
+.flip-inner > * {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+.holo {
+  background: conic-gradient(from 90deg, #ff6f59, #ffd36e, #8ef0c3, #7fb6ff, #d59bff, #ff6f59);
+}
+.strap {
+  background: repeating-linear-gradient(90deg, #ff6f59 0 4px, #ec5b45 4px 8px);
+}
+
 @keyframes ping-dot {
   0% {
-    box-shadow: 0 0 0 0 rgb(61 220 132 / 0.6);
+    box-shadow: 0 0 0 0 rgb(142 240 195 / 0.6);
   }
   70%,
   100% {
@@ -108,6 +133,11 @@ html.booted .boot {
 }
 .live-dot {
   animation: ping-dot 2s infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

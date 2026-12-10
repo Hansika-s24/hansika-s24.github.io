@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 
 const LINES = [
-  "init hansika.sec",
-  "load profile ............ ok",
-  "mount fludd · cloudsentinel · sentinelxdr",
-  "run security checks ..... pass",
-  "ready",
+  "reading badge",
+  "verifying photo .......... ok",
+  "checking clearance ....... ok",
+  "unlocking projects ....... ok",
+  "access granted",
 ];
 const DURATION = 1500;
 
@@ -70,28 +70,21 @@ export function BootLoader() {
   const shown = Math.min(LINES.length, Math.floor((pct / 100) * LINES.length) + 1);
 
   return (
-    <div
-      className={`boot transition-opacity duration-300 ${leaving ? "opacity-0" : "opacity-100"}`}
-      aria-hidden="true"
-    >
-      <div className="w-[min(420px,86vw)] font-mono text-sm">
-        <div className="mb-6 space-y-1 text-dim">
-          {LINES.slice(0, shown).map((l, i) => (
-            <p key={l}>
-              <span className="text-accent">{i === shown - 1 && pct < 100 ? ">" : "✓"}</span> {l}
-            </p>
-          ))}
+    <div className={`boot transition-opacity duration-300 ${leaving ? "opacity-0" : "opacity-100"}`} aria-hidden="true">
+      <div className="w-[min(380px,86vw)] text-center">
+        <div className="mx-auto grid h-28 w-20 place-items-center rounded-xl bg-white p-2 shadow-xl">
+          <span className="mb-auto h-1.5 w-8 rounded-full bg-green" />
+          <span className="size-9 rounded-full bg-green/15" />
+          <span className="mt-1 h-1.5 w-12 rounded-full bg-coral" />
         </div>
-        <div className="flex items-end justify-between">
-          <span className="micro text-dim">Booting</span>
-          <span className="text-5xl font-semibold tabular-nums text-text">
-            {pct}
-            <span className="text-accent">%</span>
-          </span>
+        <p className="mt-8 font-display text-6xl font-extrabold tabular-nums text-white">
+          {pct}
+          <span className="text-coral">%</span>
+        </p>
+        <div className="mx-auto mt-4 h-1 w-full overflow-hidden rounded-full bg-green-3">
+          <div className="h-full rounded-full bg-signal" style={{ width: `${pct}%` }} />
         </div>
-        <div className="mt-3 h-px w-full bg-line-2">
-          <div className="h-px bg-accent" style={{ width: `${pct}%` }} />
-        </div>
+        <p className="readout mt-4 text-mint">{LINES[Math.min(LINES.length - 1, shown - 1)]}</p>
       </div>
     </div>
   );
