@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* Colours checked for WCAG AA on --color-bg (#0B0B0D):
+   text #EDEDEF 17.5:1 · muted #A1A1AA 7.9:1 · dim #8A8A93 5.6:1 · accent #3DDC84 11.6:1 */
+@theme {
+  --color-bg: #0b0b0d;
+  --color-surface: #121215;
+  --color-surface-2: #18181c;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-2: rgb(255 255 255 / 0.16);
+  --color-text: #ededef;
+  --color-muted: #a1a1aa;
+  --color-dim: #8a8a93;
+  --color-accent: #3ddc84;
+  --color-accent-soft: rgb(61 220 132 / 0.1);
+  --color-warn: #f5c451;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  dialog::backdrop {
+    background: rgb(5 5 6 / 0.8);
+    backdrop-filter: blur(6px);
+  }
+}
+
+@utility micro {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Faint grid behind the hero */
+@utility grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 30% 40%, #000 30%, transparent 75%);
+}
+
+/* ---------- boot loader ----------
+   Rendered in the HTML so it covers the first paint, then removed by JS.
+   Without JS it fades out on its own; with reduced motion or on a repeat
+   visit it never shows. */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-bg);
+  animation: boot-out 0.4s ease 2.4s forwards;
+}
+html.booted .boot {
+  display: none;
+}
+@keyframes boot-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes ping-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgb(61 220 132 / 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+.live-dot {
+  animation: ping-dot 2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .boot {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
