@@ -1,0 +1,74 @@
+/* VOICE occasion, crisp
+   IDEA a security access badge on a lanyard, swiped through doors
+   PICTURE the badge itself, hanging centre stage, photo on it
+   COLOUR deep green #00463c, lime-white #e6f5c8, coral #ff6f59 (denied), white card
+   TYPE Inter Tight 800 (display) + Inter (text) + JetBrains Mono (readouts)
+   LAYOUT strap from top edge, badge centred, name + CTAs under; phone the same, smaller */
+
+.page { background: #00463c; color: #e6f5c8; min-height: 100vh; font-family: var(--inter), system-ui, sans-serif; overflow-x: clip; }
+.hero { position: relative; display: grid; justify-items: center; padding: 0 16px 80px; text-align: center; }
+.strap { width: 34px; height: 64px; background: repeating-linear-gradient(90deg, #ff6f59 0 4px, #e85a45 4px 8px); }
+.strapText { writing-mode: vertical-rl; font: 700 9px/34px var(--mono), monospace; letter-spacing: .3em; color: #00463c; text-align: center; width: 34px; height: 64px; overflow: hidden; }
+.clip { width: 54px; height: 26px; margin-top: -4px; border-radius: 6px 6px 10px 10px; background: linear-gradient(#c9ccd1, #8e9399); position: relative; z-index: 2; }
+.clip::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 20px; height: 14px; transform: translateX(-50%); border: 3px solid #8e9399; border-top: 0; border-radius: 0 0 8px 8px; }
+
+.swing { transform-origin: 50% -40px; animation: swing 4.5s ease-in-out infinite; margin-top: 6px; }
+@keyframes swing { 0%, 100% { transform: rotate(1.6deg); } 50% { transform: rotate(-1.6deg); } }
+.card { width: min(270px, 80vw); background: #fff; color: #0c1a16; border-radius: 18px; padding: 16px 18px 18px; text-align: left; box-shadow: 0 30px 50px -24px rgb(0 0 0 / .55); transition: transform .2s; }
+.slot { width: 64px; height: 10px; border-radius: 6px; margin: 0 auto 14px; background: #00463c; }
+.cardTop { display: flex; justify-content: space-between; align-items: center; font: 700 11px/1 var(--mono), monospace; letter-spacing: .08em; }
+.cardTop i { font-style: normal; color: #00463c; }
+.level { background: #00463c; color: #e6f5c8; padding: 5px 8px; border-radius: 6px; }
+.photo { margin-top: 12px; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #dfe8e3; color: #00463c; position: relative; }
+.holo { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; border-radius: 50%; background: conic-gradient(from 90deg, #ff6f59, #ffd36e, #8ef0c3, #7fb6ff, #d59bff, #ff6f59); opacity: .75; mix-blend-mode: multiply; }
+.cardName { font: 800 26px/1 var(--tight), sans-serif; letter-spacing: -.02em; margin-top: 14px; }
+.cardRole { font-size: 13.5px; color: #43544e; margin-top: 4px; }
+.cardRow { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-top: 14px; }
+.cardRow dl { font: 600 10.5px/1.5 var(--mono), monospace; color: #43544e; }
+.cardRow dd { color: #0c1a16; font-size: 12px; }
+.barcode { height: 38px; width: 120px; }
+
+.name { font: 800 clamp(2.6rem, 8vw, 5.6rem)/.95 var(--tight), sans-serif; letter-spacing: -.035em; margin-top: 40px; color: #fff; }
+.tagline { font-size: clamp(17px, 2vw, 20px); margin-top: 18px; max-width: 36ch; color: #c9e3d0; }
+.tagline b { color: #fff; }
+.status { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font: 600 13px/1 var(--mono), monospace; background: rgb(230 245 200 / .1); border: 1px solid rgb(230 245 200 / .3); padding: 9px 14px; border-radius: 999px; }
+.status i { width: 9px; height: 9px; border-radius: 50%; background: #8ef0c3; box-shadow: 0 0 0 4px rgb(142 240 195 / .2); }
+.ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+.btn { font: 600 15px/1 var(--inter), sans-serif; padding: 15px 22px; border-radius: 12px; text-decoration: none; color: #e6f5c8; border: 1.5px solid rgb(230 245 200 / .4); }
+.btn:hover { border-color: #e6f5c8; }
+.btnMain { background: #e6f5c8; color: #00463c; border-color: #e6f5c8; }
+.btnMain:hover { background: #fff; }
+
+.band { background: #e6f5c8; color: #0c1a16; padding: 80px 16px; }
+.wrap { max-width: 1100px; margin: 0 auto; }
+.h2 { font: 800 clamp(2rem, 4.5vw, 3.2rem)/1 var(--tight), sans-serif; letter-spacing: -.03em; text-align: center; }
+.lede { text-align: center; color: #43544e; margin-top: 10px; font-size: 17px; }
+
+.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 40px; }
+.door { background: #fff; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; border: 1px solid #cfe2c0; }
+.reader { display: flex; align-items: center; justify-content: space-between; font: 700 11px/1 var(--mono), monospace; letter-spacing: .06em; color: #00463c; }
+.reader span { display: inline-flex; align-items: center; gap: 7px; }
+.reader i { width: 9px; height: 9px; border-radius: 50%; background: #18b56b; }
+.doorName { font: 800 32px/1 var(--tight), sans-serif; letter-spacing: -.02em; margin-top: 18px; }
+.doorTag { color: #43544e; margin-top: 6px; margin-bottom: 20px; }
+.award { margin-bottom: 20px; }
+.award { align-self: flex-start; margin-top: 12px; font: 700 11px/1 var(--mono), monospace; background: #ff6f59; color: #2a0a04; padding: 6px 9px; border-radius: 6px; }
+.doorStats { margin-top: auto; display: grid; gap: 1px; background: #e3eedb; border-radius: 10px; overflow: hidden; }
+.doorStats div { background: #f6fbef; display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; font: 500 12.5px/1.3 var(--mono), monospace; }
+.doorStats dt { color: #5d6f68; }
+.doorLink { margin-top: 16px; font-weight: 600; color: #00463c; }
+
+.dark { background: #00463c; padding: 80px 16px; }
+.log { max-width: 820px; margin: 36px auto 0; font-family: var(--mono), monospace; font-size: 14px; }
+.log li { display: grid; grid-template-columns: 150px 1fr auto; gap: 16px; align-items: baseline; padding: 14px 4px; border-bottom: 1px solid rgb(230 245 200 / .18); }
+.log time { color: #9cc7b1; font-size: 12.5px; }
+.log b { font-family: var(--inter), sans-serif; font-size: 16px; color: #fff; }
+.log em { display: block; font-style: normal; color: #c9e3d0; font-family: var(--inter), sans-serif; font-size: 14px; }
+.granted { font-size: 11px; font-weight: 700; color: #8ef0c3; }
+.contact { text-align: center; padding: 90px 16px 130px; }
+
+@media (max-width: 640px) {
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+  .strap, .strapText { height: 70px; }
+}
+@media (prefers-reduced-motion: reduce) { .swing { animation: none; } }
