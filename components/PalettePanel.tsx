@@ -90,10 +90,10 @@ export default function PalettePanel({ onClose }: { onClose: () => void }) {
       onClose={onClose}
       onClick={(e) => e.target === dialog.current && dialog.current?.close()}
       aria-label="Command palette"
-      className="mx-auto mt-[12vh] w-[min(600px,calc(100vw-2rem))] overflow-hidden rounded-xl border border-line-2 bg-surface p-0 text-text shadow-2xl"
+      className="mx-auto mt-[12vh] w-[min(600px,calc(100vw-2rem))] overflow-hidden rounded-2xl bg-white p-0 text-ink shadow-2xl"
     >
-      <div className="flex items-center gap-3 border-b border-line px-4">
-        <Search className="size-4 text-dim" />
+      <div className="flex items-center gap-3 border-b border-rule px-4">
+        <Search className="size-4 text-slate" />
         <input
           autoFocus
           value={q}
@@ -105,19 +105,19 @@ export default function PalettePanel({ onClose }: { onClose: () => void }) {
           aria-controls="palette-list"
           aria-activedescendant={results[active] ? `pal-${results[active].id}` : undefined}
           aria-label="Search commands"
-          className="h-14 flex-1 bg-transparent text-[15px] outline-none placeholder:text-dim focus-visible:outline-none"
+          className="h-14 flex-1 bg-transparent text-[15px] outline-none placeholder:text-slate focus-visible:outline-none"
         />
-        <kbd className="rounded border border-line-2 px-1.5 font-mono text-[11px] text-dim">esc</kbd>
+        <kbd className="rounded border border-rule px-1.5 font-mono text-[11px] text-slate">esc</kbd>
       </div>
       <ul ref={list} id="palette-list" role="listbox" aria-label="Results" className="max-h-[50vh] overflow-y-auto p-2">
-        {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">No matches.</li>}
+        {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-slate">No matches.</li>}
         {results.map((item, i) => {
           const header = item.group !== lastGroup ? item.group : null;
           lastGroup = item.group;
           return (
             <li key={item.id} role="presentation">
               {header && (
-                <p className="micro px-3 pt-3 pb-1.5 text-[10px] text-dim" aria-hidden="true">
+                <p className="readout px-3 pt-3 pb-1.5 text-[10px] text-green" aria-hidden="true">
                   {header}
                 </p>
               )}
@@ -129,20 +129,20 @@ export default function PalettePanel({ onClose }: { onClose: () => void }) {
                 onMouseMove={() => setActive(i)}
                 onClick={() => choose(item)}
                 className={`flex cursor-pointer items-center justify-between gap-4 rounded-md px-3 py-2.5 text-sm ${
-                  i === active ? "bg-accent-soft text-text" : "text-muted"
+                  i === active ? "bg-lime text-ink" : "text-slate"
                 }`}
               >
                 <span className="flex items-center gap-2.5">
-                  <span aria-hidden="true" className={i === active ? "text-accent" : "text-dim"}>›</span>
+                  <span aria-hidden="true" className={i === active ? "text-coral" : "text-slate"}>›</span>
                   {item.label}
                 </span>
-                {item.hint && <span className="truncate font-mono text-[11px] text-dim">{item.hint}</span>}
+                {item.hint && <span className="truncate font-mono text-[11px] text-slate">{item.hint}</span>}
               </div>
             </li>
           );
         })}
       </ul>
-      <div className="flex gap-4 border-t border-line px-4 py-2.5 font-mono text-[11px] text-dim" aria-hidden="true">
+      <div className="flex gap-4 border-t border-rule px-4 py-2.5 font-mono text-[11px] text-slate" aria-hidden="true">
         <span>↑↓ move</span>
         <span>↵ select</span>
         <span>esc close</span>

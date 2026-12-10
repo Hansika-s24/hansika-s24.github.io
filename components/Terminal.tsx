@@ -124,37 +124,24 @@ export function Terminal() {
     }
   };
 
-  const color = { in: "text-text", out: "text-muted", err: "text-[#ff8a8a]", hint: "text-dim" };
+  const color = { in: "text-white", out: "text-mint", err: "text-coral", hint: "text-mint/70" };
 
   return (
-    <div
-      className="overflow-hidden rounded-xl border border-line-2 bg-surface shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]"
-      onClick={() => input.current?.focus({ preventScroll: true })}
-    >
-      <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
-        <span className="flex gap-1.5" aria-hidden="true">
-          <i className="size-2.5 rounded-full bg-[#ff5f56]" />
-          <i className="size-2.5 rounded-full bg-[#ffbd2e]" />
-          <i className="size-2.5 rounded-full bg-[#27c93f]" />
-        </span>
-        <span className="micro text-dim">guest@hansika: ~</span>
-        <span className="micro flex items-center gap-1.5 text-accent">
-          <i className="live-dot size-1.5 rounded-full bg-accent" aria-hidden="true" /> Live
-        </span>
-      </div>
+    <div onClick={() => input.current?.focus({ preventScroll: true })}>
       <div ref={body} className="h-72 overflow-y-auto p-4 font-mono text-[13px] leading-relaxed sm:h-80">
         <div role="log" aria-live="polite" aria-label="Terminal output">
           {lines.map((l, i) => (
             <p key={i} className={`whitespace-pre-wrap break-words ${color[l.kind]}`}>
-              {l.kind === "in" && <span className="text-accent">$ </span>}
+              {l.kind === "in" && <span className="text-signal">$ </span>}
               {l.text}
             </p>
           ))}
         </div>
         <form onSubmit={submit} className="flex items-center gap-2">
-          <span className="text-accent" aria-hidden="true">$</span>
+          <span className="text-signal" aria-hidden="true">$</span>
           <input
             ref={input}
+            autoFocus
             value={value}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={onKey}
@@ -162,7 +149,7 @@ export function Terminal() {
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
-            className="flex-1 bg-transparent text-text caret-accent outline-none focus-visible:outline-none"
+            className="flex-1 bg-transparent text-white caret-signal outline-none focus-visible:outline-none"
           />
         </form>
       </div>

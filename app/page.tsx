@@ -11,6 +11,7 @@ import { Nav } from "@/components/Nav";
 import { Projects } from "@/components/Projects";
 import { Recognition } from "@/components/Recognition";
 import { Section } from "@/components/Section";
+import { TerminalDock } from "@/components/TerminalDock";
 import { profile } from "@/content/profile";
 
 export default function Home() {
@@ -23,82 +24,65 @@ export default function Home() {
 
         <Section
           id="projects"
-          index="01"
+          zone="01"
           label="Projects"
-          title={
-            <>
-              Things I've built and <span className="text-accent">shipped.</span>
-            </>
-          }
-          lede="Full-stack products and security tooling with tests, CI and real data. Open a card for the full case study."
+          tone="lime"
+          title="Doors this badge opens"
+          lede="Full-stack products and security tooling with tests, CI and real data. Open one for the full case study."
         >
           <Projects />
         </Section>
 
-        <Section
-          id="about"
-          index="02"
-          label="About"
-          className="border-y border-line bg-surface/40"
-          title={
-            <>
-              A developer who thinks <span className="text-accent">like an attacker.</span>
-            </>
-          }
-        >
+        <Section id="about" zone="02" label="About" tone="white" title="A developer who thinks like an attacker">
           <About />
         </Section>
 
-        <Section id="experience" index="03" label="Experience" title="Where I've worked.">
+        <Section
+          id="experience"
+          zone="03"
+          label="Experience"
+          tone="green"
+          title="Access log"
+          lede="Every place I've worked, newest swipe first."
+        >
           <Experience />
         </Section>
 
-        <Section
-          id="recognition"
-          index="04"
-          label="Recognition"
-          className="border-y border-line bg-surface/40"
-          title={
-            <>
-              Published. Placed. <span className="text-accent">Certified.</span>
-            </>
-          }
-        >
+        <Section id="recognition" zone="04" label="Recognition" tone="lime" title="Published, placed, certified">
           <Recognition />
         </Section>
 
-        <Section id="arsenal" index="05" label="Arsenal" title="Tools I reach for.">
+        <Section id="arsenal" zone="05" label="Arsenal" tone="white" title="Permissions granted" lede="The stack I build with, by layer.">
           <Arsenal />
         </Section>
 
-        <Section id="activity" index="06" label="Activity" title="Shipping in public." className="pt-0 sm:pt-0">
+        <Section id="activity" zone="06" label="Activity" tone="green" title="Shipping in public">
           <Heatmap />
         </Section>
 
         <Section
           id="contact"
-          index="07"
+          zone="07"
           label="Contact"
-          title={
-            <>
-              Let's build something <span className="text-accent">secure.</span>
-            </>
-          }
+          tone="lime"
+          title="Request access"
           lede="Graduating May 2027. Open to full-stack, frontend and security engineering roles."
         >
           <Contact />
         </Section>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-5 py-8 font-mono text-xs text-dim sm:px-8">
+      <footer className="bg-green px-4 py-8 text-mint">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 font-mono text-xs">
           <span>© 2026 {profile.name}</span>
           <span>
-            Next.js · no trackers · press <kbd className="rounded border border-line-2 px-1.5 text-muted">⌘K</kbd>
+            Press <kbd className="rounded bg-green-3 px-1.5 text-lime">⌘K</kbd> to jump ·{" "}
+            <kbd className="rounded bg-green-3 px-1.5 text-lime">`</kbd> for a terminal
           </span>
         </div>
       </footer>
       <CommandPalette />
+      <TerminalDock />
     </MotionProvider>
   );
 }
